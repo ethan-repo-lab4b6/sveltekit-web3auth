@@ -9,7 +9,7 @@ export const post: RequestHandler<Locals, FormData> = async (request) => {
   const user = JSON.parse(
     atob(auth.accessToken.token.split(".")[1]).toString()
   );
-  console.log("auth/set_token", { user });
+  console.log("auth/login", { user });
 
   let cookie = `userInfo=${JSON.stringify({
     userid: user.publicAddress,
